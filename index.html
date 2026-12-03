@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pensionista — Reviews measured in data, not marketing</title>
+<meta name="description" content="Pensionista tests products for 30 nights against years of his own wearable data, and publishes the numbers whatever they say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600;1,9..144,900&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17110a;
+  --ink-2:#221809;
+  --ink-3:#2e2010;
+  --paper:#f7ead0;
+  --paper-2:#efdfba;
+  --paper-dim:#c4ab7d;
+  --cream:#f6edd3;
+  --cream-2:#eee0ba;
+  --gold:#f5b921;
+  --gold-bright:#ffd94d;
+  --gold-deep:#9a7410;
+  --silver:#dbe4ee;
+  --outline:#0c0803;
+  --red:#d64545;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Nunito',Verdana,sans-serif;
+  --mono:'IBM Plex Mono','Courier New',monospace;
+  --pop:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--body);
+  font-weight:400;
+  line-height:1.65;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(rgba(245,185,33,.07) 1.2px, transparent 1.4px),
+    radial-gradient(1100px 520px at 85% -5%, rgba(245,185,33,.13), transparent 60%),
+    radial-gradient(820px 520px at -10% 30%, rgba(245,185,33,.06), transparent 60%);
+  background-size:22px 22px, auto, auto;
+}
+::selection{background:var(--gold);color:var(--ink)}
+a{color:var(--gold-bright);text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(23,17,10,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:3px solid var(--gold);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.85rem 1.4rem;
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:.8rem;margin-right:auto}
+.brand .mark{
+  font-family:var(--serif);font-weight:900;font-size:1.8rem;letter-spacing:.01em;
+  color:var(--paper);
+}
+.brand .mark span{color:var(--gold)}
+.brand .tag{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--paper-dim);max-width:230px;line-height:1.5;
+}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}
+nav a{
+  font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--paper-2);padding:.45rem .85rem;border-radius:999px;border:2px solid transparent;
+  transition:all .22s var(--pop);
+}
+nav a:hover{color:var(--ink);background:var(--gold);border-color:var(--outline);transform:translateY(-2px)}
+.lang-toggle{
+  display:flex;border:2.5px solid var(--gold);border-radius:999px;overflow:hidden;
+  font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;
+  box-shadow:3px 3px 0 rgba(0,0,0,.45);
+}
+.lang-toggle button{
+  background:transparent;border:0;color:var(--paper-dim);padding:.45rem .85rem;cursor:pointer;
+  transition:all .25s;font-family:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;
+}
+.lang-toggle button.active{background:var(--gold);color:var(--ink)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.4rem}
+section{padding:4.5rem 0}
+.kicker{
+  font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.9rem;
+}
+.kicker::after{content:"";flex:0 0 64px;height:4px;border-radius:99px;background:var(--gold)}
+h2{
+  font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,4vw,2.9rem);
+  line-height:1.12;color:var(--paper);margin-bottom:1.1rem;
+}
+h2 em{color:var(--gold-bright);font-style:italic}
+.lede{font-size:1.12rem;color:var(--paper-2);max-width:62ch;font-weight:600}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s var(--pop)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ---------- hero ---------- */
+.hero{padding:4rem 0 3.5rem;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.2rem;align-items:center}
+.portrait-frame{
+  position:relative;border:4px solid var(--outline);border-radius:26px;padding:13px;
+  background:linear-gradient(160deg,#eef3f9,#b9c6d4);
+  box-shadow:16px 16px 0 var(--gold);
+  transform:rotate(-1.4deg);
+}
+.portrait-frame::before{
+  content:"";position:absolute;inset:7px;border:2px solid rgba(12,8,3,.28);border-radius:19px;pointer-events:none;z-index:2;
+}
+.portrait-frame img{
+  width:100%;height:auto;border-radius:16px;
+  animation:heroGlow 7s ease-in-out infinite alternate;
+}
+@keyframes heroGlow{
+  from{filter:saturate(1) brightness(.98)}
+  to{filter:saturate(1.12) brightness(1.05)}
+}
+.portrait-caption{
+  font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);border:2.5px solid var(--outline);border-radius:999px;
+  box-shadow:4px 4px 0 rgba(0,0,0,.45);
+  width:fit-content;margin:1.6rem auto 0;padding:.45rem 1.1rem;text-align:center;
+  transform:rotate(1.2deg);
+}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2.8rem,6vw,4.6rem);line-height:1.02;color:var(--paper);margin-bottom:.6rem;
+  text-shadow:.045em .045em 0 var(--gold-deep);
+}
+.hero h1 span{color:var(--gold)}
+.hero .rule{width:110px;height:9px;border-radius:99px;background:var(--gold);border:2px solid var(--outline);margin:1.2rem 0 1.4rem}
+.manifesto p{margin-bottom:1.05rem;font-size:1.07rem;color:var(--paper-2)}
+.manifesto p strong{color:var(--gold-bright);font-weight:800}
+.manifesto .sign{
+  font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3rem;color:var(--gold-bright);margin-top:1.3rem;
+}
+.btn{
+  display:inline-block;margin-top:1.4rem;padding:.85rem 1.7rem;
+  background:var(--gold);border:3px solid var(--outline);border-radius:999px;
+  color:var(--ink);box-shadow:5px 5px 0 rgba(0,0,0,.55);
+  font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  transition:all .22s var(--pop);
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.55);background:var(--gold-bright)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(0,0,0,.55)}
+
+/* ---------- stats ---------- */
+.stats{padding:2.8rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.stat{
+  text-align:center;padding:1.5rem .8rem 1.3rem;
+  background:linear-gradient(170deg,var(--cream),var(--cream-2));
+  border:3px solid var(--outline);border-radius:20px;
+  box-shadow:7px 7px 0 rgba(0,0,0,.5);
+  transition:transform .25s var(--pop),box-shadow .25s var(--pop);
+}
+.stat:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 rgba(0,0,0,.5)}
+.stat .num{
+  font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);
+  color:var(--gold-deep);line-height:1;font-variant-numeric:tabular-nums;
+  text-shadow:2px 2px 0 rgba(12,8,3,.14);
+}
+.stat .lbl{
+  font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:#6b5626;margin-top:.6rem;line-height:1.6;
+}
+
+/* ---------- ledger card ---------- */
+.ledger{
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(154,116,16,.12) 31px 32px),
+    linear-gradient(170deg,#f8efdb,#eee0ba);
+  color:#2b2110;border:3px solid var(--outline);border-radius:24px;
+  box-shadow:14px 14px 0 rgba(0,0,0,.55);
+  padding:2.4rem 2.4rem 2.6rem;position:relative;
+}
+.ledger::before{
+  content:"";position:absolute;top:0;bottom:0;left:52px;width:2px;background:rgba(214,69,69,.45);
+}
+.ledger h3,.ledger p,.ledger li,.ledger td,.ledger th{color:#2b2110}
+.ledger .kicker{color:var(--gold-deep)}
+.ledger .kicker::after{background:var(--gold-deep)}
+.ledger h2{color:#241a08}
+.ledger h2 em{color:var(--gold-deep)}
+
+/* ---------- review ---------- */
+.review-head{display:flex;align-items:flex-start;gap:1.2rem;flex-wrap:wrap;margin-bottom:.4rem}
+.status{
+  font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  border:2.5px solid var(--outline);color:var(--ink);background:var(--gold);
+  padding:.5rem 1rem;border-radius:999px;white-space:nowrap;
+  box-shadow:4px 4px 0 rgba(0,0,0,.35);
+  display:inline-flex;align-items:center;gap:.55rem;
+}
+.status::before{
+  content:"";width:9px;height:9px;border-radius:50%;background:var(--outline);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.review-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;margin-top:2.2rem}
+.subhead{
+  font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:#6d5510;margin-bottom:1.1rem;border-bottom:3px solid rgba(12,8,3,.18);padding-bottom:.5rem;
+}
+.chart-row{margin-bottom:1.5rem}
+.chart-row .chart-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.45rem}
+.chart-row .name{font-weight:800;font-size:1rem}
+.chart-row .val{font-family:var(--mono);font-weight:700;font-size:1rem;color:#6d5510}
+.chart-track{
+  position:relative;height:22px;background:rgba(43,33,16,.08);
+  border:2.5px solid var(--outline);border-radius:999px;overflow:hidden;
+}
+.chart-seg{
+  position:absolute;top:0;bottom:0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.25) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg,var(--gold-deep),var(--gold));
+  width:0;transition:width 1.4s cubic-bezier(.22,.8,.3,1);
+}
+.chart-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;font-weight:600;color:#7a683f;margin-top:.35rem}
+.protocol{list-style:none}
+.protocol li{
+  padding:.85rem 0 .85rem 2.6rem;position:relative;border-bottom:2px dashed rgba(154,116,16,.4);
+  font-size:1rem;font-weight:600;
+}
+.protocol li:last-child{border-bottom:0}
+.protocol .ph{
+  position:absolute;left:0;top:.75rem;font-family:var(--mono);font-weight:700;font-size:.72rem;
+  background:var(--gold);border:2.5px solid var(--outline);color:var(--ink);width:1.8rem;height:1.8rem;border-radius:50%;
+  box-shadow:2px 2px 0 rgba(0,0,0,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.95rem;margin-top:2.4rem}
+.metric{
+  border:2.5px solid var(--outline);border-radius:16px;padding:1.05rem .9rem;text-align:center;
+  background:#fffaf0;box-shadow:4px 4px 0 rgba(0,0,0,.28);
+  transition:all .25s var(--pop);
+}
+.metric:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(0,0,0,.28)}
+.metric .m-name{font-weight:800;font-size:.98rem;line-height:1.35}
+.metric .m-unit{font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7a683f;margin-top:.35rem}
+
+/* night log */
+.log-wrap{margin-top:2.6rem;overflow-x:auto}
+table.log{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+table.log th{
+  font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  text-align:left;padding:.6rem .7rem;border-bottom:3px solid var(--outline);color:#6d5510;white-space:nowrap;
+}
+table.log td{
+  padding:.5rem .7rem;border-bottom:1px solid rgba(154,116,16,.25);
+  font-family:var(--mono);font-size:.8rem;color:#4a3a16;white-space:nowrap;
+}
+table.log td.night{font-weight:700;color:#2b2110}
+table.log tr{transition:background .25s}
+table.log tr:hover{background:rgba(245,185,33,.16)}
+.pill{
+  font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  border:2px solid var(--gold-deep);background:rgba(245,185,33,.2);
+  padding:.16rem .6rem;border-radius:999px;color:#6d5510;
+}
+.verdict{
+  margin-top:2.6rem;border:3px dashed var(--gold-deep);border-radius:20px;padding:1.8rem;text-align:center;
+  background:rgba(255,252,240,.45);
+}
+.verdict .v-title{font-family:var(--serif);font-weight:900;font-size:1.5rem;color:#241a08;margin-bottom:.4rem}
+.verdict p{font-style:italic;font-weight:600;color:#5c4a1e}
+
+/* ---------- queue ---------- */
+.queue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2.2rem}
+.q-card{
+  border:3px solid var(--outline);border-radius:20px;
+  background:linear-gradient(170deg,var(--cream),var(--cream-2));
+  box-shadow:8px 8px 0 rgba(0,0,0,.5);
+  padding:1.5rem 1.3rem;transition:all .3s var(--pop);position:relative;overflow:hidden;
+}
+.q-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,transparent,var(--gold-deep),transparent);
+  transform:scaleX(0);transition:transform .45s ease;
+}
+.q-card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 rgba(0,0,0,.5)}
+.q-card:hover::before{transform:scaleX(1)}
+.q-card .q-ico{font-size:2rem;margin-bottom:.8rem}
+.q-card h3{font-family:var(--serif);font-size:1.25rem;font-weight:900;color:#241a08;margin-bottom:.45rem;line-height:1.25}
+.q-card p{font-size:.92rem;font-weight:600;color:#5c4a1e;margin-bottom:1rem}
+.q-status{
+  font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);border:2px solid var(--outline);border-radius:999px;
+  padding:.32rem .75rem;display:inline-block;box-shadow:3px 3px 0 rgba(0,0,0,.3);
+}
+
+/* ---------- rules ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.2rem}
+.rule-card{
+  border:3px solid var(--outline);border-radius:20px;padding:1.7rem 1.4rem;
+  background:linear-gradient(170deg,var(--cream),var(--cream-2));
+  box-shadow:8px 8px 0 rgba(0,0,0,.5);
+  transition:all .3s var(--pop);
+}
+.rule-card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 rgba(0,0,0,.5)}
+.rule-card .r-num{
+  font-family:var(--serif);font-weight:900;font-size:2.2rem;color:var(--gold-deep);
+  line-height:1;margin-bottom:.8rem;font-style:italic;
+  text-shadow:2px 2px 0 rgba(12,8,3,.13);
+}
+.rule-card h3{font-family:var(--serif);font-size:1.2rem;font-weight:900;color:#241a08;margin-bottom:.5rem;line-height:1.3}
+.rule-card p{font-size:.94rem;font-weight:600;color:#5c4a1e}
+
+/* ---------- brands ---------- */
+.brands-box{
+  border:3px solid var(--outline);border-radius:24px;
+  background:linear-gradient(160deg,var(--gold-bright),var(--gold));
+  box-shadow:14px 14px 0 rgba(0,0,0,.55);
+  padding:2.6rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2.4rem;align-items:center;
+}
+.brands-box p{color:#3a2c05;margin-bottom:1rem;font-weight:600}
+.brands-box p strong{color:#241a08;font-weight:800}
+.brands-box .btn{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+.brands-box .btn:hover{background:var(--ink-3);box-shadow:8px 8px 0 rgba(0,0,0,.4)}
+.brand-steps{list-style:none;font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.03em}
+.brand-steps li{
+  padding:.85rem 0;border-bottom:2px dashed rgba(12,8,3,.35);color:#3a2c05;
+  display:flex;gap:.9rem;align-items:center;
+}
+.brand-steps li:last-child{border-bottom:0}
+.brand-steps .s-num{
+  color:var(--ink);font-weight:700;background:rgba(255,250,240,.55);
+  border:2px solid var(--outline);border-radius:999px;padding:.12rem .55rem;font-size:.72rem;
+}
+
+/* ---------- footer ---------- */
+footer{border-top:3px solid var(--gold);padding:2.6rem 0 3rem;background:var(--ink-2)}
+.footer-inner{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:center}
+.footer-inner .f-brand{font-family:var(--serif);font-weight:900;font-size:1.35rem}
+.footer-inner .f-brand span{color:var(--gold)}
+.footer-inner .f-note{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:2.2rem}
+  .portrait-frame{max-width:430px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1rem}
+  .review-cols{grid-template-columns:1fr}
+  .brands-box{grid-template-columns:1fr}
+  .ledger{padding:1.8rem 1.3rem 2rem}
+  .ledger::before{left:26px}
+  .brand .tag{display:none}
+  section{padding:3.2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="mark">Pensionista<span>.</span></div>
+      <div class="tag" data-en="Reviews measured in data, not marketing" data-es="Reviews medidas en datos, no en marketing">Reviews measured in data, not marketing</div>
+    </div>
+    <nav>
+      <a href="#review-001" data-en="Reviews" data-es="Reviews">Reviews</a>
+      <a href="#how-i-test" data-en="How I test" data-es="Cómo testeo">How I test</a>
+      <a href="#queue" data-en="Testing queue" data-es="Cola de tests">Testing queue</a>
+      <a href="#for-brands" data-en="For brands" data-es="Para marcas">For brands</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="portrait-frame">
+        <img src="pensionista.png" alt="Pensionista — bald reviewer in a mirror-silver suit, gold pocket-watch chain, holding an old ledger" width="1280" height="1920">
+      </div>
+      <div class="portrait-caption" data-en="Pensionista · Est. on data" data-es="Pensionista · Fundado en datos">Pensionista · Est. on data</div>
+    </div>
+    <div class="reveal in d1">
+      <div class="kicker" data-en="The reviewer" data-es="El reviewer">The reviewer</div>
+      <h1>Pensionista<span>.</span></h1>
+      <div class="rule"></div>
+      <div class="manifesto">
+        <p data-en="I kept books for a living, and I still trust a ledger more than a launch event. Marketing is a story told in adjectives. A ledger only deals in numbers — so numbers are what you will find here."
+           data-es="Me gané la vida llevando libros de cuentas, y sigo fiándome más de un libro mayor que de un evento de lanzamiento. El marketing es una historia contada con adjetivos. Un libro mayor solo trata con números, y números es lo que encontrarás aquí.">I kept books for a living, and I still trust a ledger more than a launch event. Marketing is a story told in adjectives. A ledger only deals in numbers — so numbers are what you will find here.</p>
+        <p data-en="Every product I review spends thirty nights in my home — not three, not a weekend — while my wearables record what actually happens to my sleep. Then I publish the data, all of it, whether it flatters the product or buries it."
+           data-es="Cada producto que analizo pasa treinta noches en mi casa, no tres, no un fin de semana, mientras mis wearables registran lo que de verdad le pasa a mi sueño. Después publico los datos, todos, tanto si favorecen al producto como si lo entierran.">Every product I review spends thirty nights in my home — not three, not a weekend — while my wearables record what actually happens to my sleep. Then I publish the data, all of it, whether it flatters the product or buries it.</p>
+        <p><strong data-en="No sponsored verdicts. No scores for sale." data-es="Sin veredictos patrocinados. Sin notas a la venta.">No sponsored verdicts. No scores for sale.</strong> <span data-en="If a product works, the numbers will say so. If it doesn't, the numbers will say that too — in the same size type."
+           data-es="Si un producto funciona, los números lo dirán. Si no funciona, los números también lo dirán, y en el mismo tamaño de letra.">If a product works, the numbers will say so. If it doesn't, the numbers will say that too — in the same size type.</span></p>
+        <p data-en="Behind the suit is one sleeper in Miami with years of his own baseline data. That matters: a product here is never judged against a stranger's sleep, or against a single good night. It is judged against my history."
+           data-es="Detrás del traje hay un durmiente en Miami con años de datos basales propios. Eso importa: aquí un producto nunca se juzga contra el sueño de un desconocido, ni contra una sola buena noche. Se juzga contra mi historial.">Behind the suit is one sleeper in Miami with years of his own baseline data. That matters: a product here is never judged against a stranger's sleep, or against a single good night. It is judged against my history.</p>
+        <div class="sign" data-en="— Pensionista" data-es="— Pensionista">— Pensionista</div>
+      </div>
+      <a class="btn" href="mailto:asier@muse.ai" data-en="Write to me · asier@muse.ai" data-es="Escríbeme · asier@muse.ai">Write to me · asier@muse.ai</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap stats-grid" id="stats-grid">
+    <div class="stat reveal">
+      <div class="num"><span class="count" data-target="3">0</span>+</div>
+      <div class="lbl" data-en="Years of wearable sleep data" data-es="Años de datos de sueño con wearables">Years of wearable sleep data</div>
+    </div>
+    <div class="stat reveal d1">
+      <div class="num"><span class="count" data-target="30">0</span></div>
+      <div class="lbl" data-en="Nights in every test" data-es="Noches en cada test">Nights in every test</div>
+    </div>
+    <div class="stat reveal d2">
+      <div class="num"><span class="count" data-target="6">0</span></div>
+      <div class="lbl" data-en="Metrics recorded per night" data-es="Métricas registradas por noche">Metrics recorded per night</div>
+    </div>
+    <div class="stat reveal d3">
+      <div class="num"><span class="count" data-target="0">0</span></div>
+      <div class="lbl" data-en="Sponsored verdicts, ever" data-es="Veredictos patrocinados, jamás">Sponsored verdicts, ever</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REVIEW 001 ============ -->
+<section id="review-001">
+  <div class="wrap">
+    <div class="ledger reveal">
+      <div class="review-head">
+        <div style="flex:1;min-width:260px">
+          <div class="kicker" data-en="Review Nº 001 · Featured test" data-es="Review Nº 001 · Test destacado">Review Nº 001 · Featured test</div>
+          <h2 data-en="Orion Sleep System <em>(Queen)</em>" data-es="Orion Sleep System <em>(Queen)</em>">Orion Sleep System <em>(Queen)</em></h2>
+        </div>
+        <div class="status" data-en="Status · Awaiting the review unit" data-es="Estado · A la espera de la unidad de review">Status · Awaiting the review unit</div>
+      </div>
+      <p class="lede" style="color:#4a3a16" data-en="A dual-zone, temperature-regulating mattress cover that promises deeper, less broken sleep. Promises are cheap — they cost nothing to print. This one gets thirty nights on my bed, measured against years of my own Garmin baselines. Fifteen nights on my current setup first, then fifteen nights on the Orion, same wearable throughout. The ledger below opens the day the unit arrives."
+         data-es="Una funda de colchón con regulación térmica de doble zona que promete un sueño más profundo y menos interrumpido. Las promesas son baratas: imprimirlas no cuesta nada. Esta consigue treinta noches en mi cama, medidas contra años de mis propios basales de Garmin. Primero quince noches con mi configuración actual; después, quince noches con el Orion, con el mismo wearable en todo momento. El libro mayor de abajo se abre el día que llegue la unidad.">A dual-zone, temperature-regulating mattress cover that promises deeper, less broken sleep. Promises are cheap — they cost nothing to print. This one gets thirty nights on my bed, measured against years of my own Garmin baselines. Fifteen nights on my current setup first, then fifteen nights on the Orion, same wearable throughout. The ledger below opens the day the unit arrives.</p>
+
+      <div class="review-cols">
+        <div>
+          <div class="subhead" data-en="My baselines · years of Garmin tracking" data-es="Mis basales · años de registro con Garmin">My baselines · years of Garmin tracking</div>
+          <div id="chart">
+            <div class="chart-row">
+              <div class="chart-top">
+                <span class="name" data-en="Heart rate variability (HRV)" data-es="Variabilidad cardíaca (HRV)">Heart rate variability (HRV)</span>
+                <span class="val">74–84 ms</span>
+              </div>
+              <div class="chart-track"><div class="chart-seg" data-left="42.5" data-width="12.5"></div></div>
+              <div class="chart-scale"><span>40</span><span>80</span><span>120 ms</span></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-top">
+                <span class="name" data-en="Resting heart rate" data-es="Frecuencia cardíaca en reposo">Resting heart rate</span>
+                <span class="val">48–54 bpm</span>
+              </div>
+              <div class="chart-track"><div class="chart-seg" data-left="32.5" data-width="15"></div></div>
+              <div class="chart-scale"><span>35</span><span>55</span><span>75 bpm</span></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-top">
+                <span class="name" data-en="Total sleep per night" data-es="Sueño total por noche">Total sleep per night</span>
+                <span class="val">6.5–7.7 h</span>
+              </div>
+              <div class="chart-track"><div class="chart-seg" data-left="41.7" data-width="20"></div></div>
+              <div class="chart-scale"><span>4</span><span>7</span><span>10 h</span></div>
+            </div>
+          </div>
+          <p style="font-size:.92rem;color:#5c4a1e;font-style:italic" data-en="These ranges are my normal. A product earns its verdict by moving them — or by failing to."
+             data-es="Estos rangos son mi normalidad. Un producto se gana su veredicto moviéndolos, o no moviéndolos.">These ranges are my normal. A product earns its verdict by moving them — or by failing to.</p>
+        </div>
+        <div>
+          <div class="subhead" data-en="The protocol · 30 nights, A/B" data-es="El protocolo · 30 noches, A/B">The protocol · 30 nights, A/B</div>
+          <ul class="protocol">
+            <li><span class="ph">A</span><span data-en="Nights 1–15: my current setup, untouched. This is the control — the same bed the Orion has to beat." data-es="Noches 1–15: mi configuración actual, sin tocar. Es el control, la misma cama que el Orion tiene que superar.">Nights 1–15: my current setup, untouched. This is the control — the same bed the Orion has to beat.</span></li>
+            <li><span class="ph">B</span><span data-en="Nights 16–30: the Orion Sleep System, fitted and run per its own instructions." data-es="Noches 16–30: el Orion Sleep System, instalado y usado según sus propias instrucciones.">Nights 16–30: the Orion Sleep System, fitted and run per its own instructions.</span></li>
+            <li><span class="ph">✓</span><span data-en="Same wearable, same wrist, all thirty nights. No changing the measuring instrument mid-test." data-es="El mismo wearable, en la misma muñeca, las treinta noches. No se cambia el instrumento de medida a mitad del test.">Same wearable, same wrist, all thirty nights. No changing the measuring instrument mid-test.</span></li>
+            <li><span class="ph">✓</span><span data-en="Confounders logged nightly: caffeine, alcohol, travel and training. A bad night with an explanation is still data — labelled data." data-es="Factores de confusión anotados cada noche: cafeína, alcohol, viajes y entrenamiento. Una mala noche con explicación sigue siendo un dato, un dato etiquetado.">Confounders logged nightly: caffeine, alcohol, travel and training. A bad night with an explanation is still data — labelled data.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subhead" style="margin-top:2.4rem" data-en="Six metrics, every night" data-es="Seis métricas, cada noche">Six metrics, every night</div>
+      <div class="metrics">
+        <div class="metric"><div class="m-name" data-en="HRV" data-es="HRV">HRV</div><div class="m-unit">ms · RMSSD</div></div>
+        <div class="metric"><div class="m-name" data-en="Resting heart rate" data-es="FC en reposo">Resting heart rate</div><div class="m-unit">bpm</div></div>
+        <div class="metric"><div class="m-name" data-en="Deep sleep" data-es="Sueño profundo">Deep sleep</div><div class="m-unit" data-en="per night" data-es="por noche">per night</div></div>
+        <div class="metric"><div class="m-name" data-en="REM sleep" data-es="Sueño REM">REM sleep</div><div class="m-unit" data-en="per night" data-es="por noche">per night</div></div>
+        <div class="metric"><div class="m-name" data-en="Wake events" data-es="Despertares">Wake events</div><div class="m-unit" data-en="count" data-es="recuento">count</div></div>
+        <div class="metric"><div class="m-name" data-en="Total sleep" data-es="Sueño total">Total sleep</div><div class="m-unit" data-en="hours" data-es="horas">hours</div></div>
+      </div>
+
+      <div class="log-wrap">
+        <div class="subhead" data-en="The night log · 30 nights" data-es="El registro nocturno · 30 noches">The night log · 30 nights</div>
+        <table class="log" id="night-log" aria-label="Night log"></table>
+      </div>
+
+      <div class="verdict">
+        <div class="v-title" data-en="The verdict" data-es="El veredicto">The verdict</div>
+        <p data-en="Reserved until night 30. This space stays empty until the ledger is full — that is rather the point."
+           data-es="Reservado hasta la noche 30. Este espacio queda vacío hasta que el libro mayor esté completo: de eso se trata.">Reserved until night 30. This space stays empty until the ledger is full — that is rather the point.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTING QUEUE ============ -->
+<section id="queue" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="kicker reveal" data-en="Testing queue" data-es="Cola de tests">Testing queue</div>
+    <h2 class="reveal" data-en="Next in line for the <em>ledger</em>" data-es="Los siguientes en la fila del <em>libro mayor</em>">Next in line for the <em>ledger</em></h2>
+    <p class="lede reveal" data-en="Products I want on the bench next. None of these has been tested yet — no scores, no opinions, no early impressions. Just a place in the queue, in the open, where anyone can see it."
+       data-es="Productos que quiero en el banco de pruebas próximamente. Ninguno ha sido testado todavía: sin notas, sin opiniones, sin primeras impresiones. Solo un lugar en la cola, a la vista de todos.">Products I want on the bench next. None of these has been tested yet — no scores, no opinions, no early impressions. Just a place in the queue, in the open, where anyone can see it.</p>
+    <div class="queue-grid">
+      <div class="q-card reveal">
+        <div class="q-ico">💍</div>
+        <h3 data-en="Smart rings" data-es="Anillos inteligentes">Smart rings</h3>
+        <p data-en="Sleep staging and recovery scores from a finger instead of a wrist. Do they agree with my watch — and with how I actually feel?" data-es="Fases de sueño y puntuaciones de recuperación desde un dedo en lugar de la muñeca. ¿Coinciden con mi reloj, y con cómo me siento de verdad?">Sleep staging and recovery scores from a finger instead of a wrist. Do they agree with my watch — and with how I actually feel?</p>
+        <div class="q-status" data-en="In queue · Not yet tested" data-es="En cola · Aún no testado">In queue · Not yet tested</div>
+      </div>
+      <div class="q-card reveal d1">
+        <div class="q-ico">🌅</div>
+        <h3 data-en="Sunrise alarm clocks" data-es="Despertadores de amanecer">Sunrise alarm clocks</h3>
+        <p data-en="Waking with light instead of noise. Thirty mornings will show whether dawn simulation moves my wake time or my mood." data-es="Despertar con luz en lugar de ruido. Treinta mañanas mostrarán si la simulación del amanecer mueve mi hora de despertar o mi ánimo.">Waking with light instead of noise. Thirty mornings will show whether dawn simulation moves my wake time or my mood.</p>
+        <div class="q-status" data-en="In queue · Not yet tested" data-es="En cola · Aún no testado">In queue · Not yet tested</div>
+      </div>
+      <div class="q-card reveal d2">
+        <div class="q-ico">❄️</div>
+        <h3 data-en="Cooling pillows" data-es="Almohadas refrigerantes">Cooling pillows</h3>
+        <p data-en="The cheap end of temperature regulation. If a pillow does half of what a full system promises, the ledger will find out." data-es="El extremo barato de la regulación térmica. Si una almohada hace la mitad de lo que promete un sistema completo, el libro mayor lo descubrirá.">The cheap end of temperature regulation. If a pillow does half of what a full system promises, the ledger will find out.</p>
+        <div class="q-status" data-en="In queue · Not yet tested" data-es="En cola · Aún no testado">In queue · Not yet tested</div>
+      </div>
+      <div class="q-card reveal d1">
+        <div class="q-ico">🎧</div>
+        <h3 data-en="Sleep earbuds" data-es="Auriculares para dormir">Sleep earbuds</h3>
+        <p data-en="Masking noise for light sleepers and city bedrooms. Miami is not quiet; the data will show if these help anyway." data-es="Enmascaramiento de ruido para durmientes ligeros y dormitorios urbanos. Miami no es silenciosa; los datos mostrarán si ayudan de todos modos.">Masking noise for light sleepers and city bedrooms. Miami is not quiet; the data will show if these help anyway.</p>
+        <div class="q-status" data-en="In queue · Not yet tested" data-es="En cola · Aún no testado">In queue · Not yet tested</div>
+      </div>
+      <div class="q-card reveal d2">
+        <div class="q-ico">🛏️</div>
+        <h3 data-en="Weighted blankets" data-es="Mantas con peso">Weighted blankets</h3>
+        <p data-en="Deep pressure, deep claims. Thirty nights will separate the calming effect from the marketing copy." data-es="Presión profunda, promesas profundas. Treinta noches separarán el efecto calmante del texto de marketing.">Deep pressure, deep claims. Thirty nights will separate the calming effect from the marketing copy.</p>
+        <div class="q-status" data-en="In queue · Not yet tested" data-es="En cola · Aún no testado">In queue · Not yet tested</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW I TEST ============ -->
+<section id="how-i-test" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="kicker reveal" data-en="How I test" data-es="Cómo testeo">How I test</div>
+    <h2 class="reveal" data-en="Four rules. <em>No exceptions.</em>" data-es="Cuatro reglas. <em>Sin excepciones.</em>">Four rules. <em>No exceptions.</em></h2>
+    <div class="rules">
+      <div class="rule-card reveal">
+        <div class="r-num">I.</div>
+        <h3 data-en="Thirty nights, minimum" data-es="Treinta noches, mínimo">Thirty nights, minimum</h3>
+        <p data-en="No product gets a verdict until it has survived a month of real life: workdays, weekends, good nights and bad ones." data-es="Ningún producto recibe un veredicto hasta sobrevivir a un mes de vida real: laborables, fines de semana, noches buenas y malas.">No product gets a verdict until it has survived a month of real life: workdays, weekends, good nights and bad ones.</p>
+      </div>
+      <div class="rule-card reveal d1">
+        <div class="r-num">II.</div>
+        <h3 data-en="Baselines before the product" data-es="Basales antes que el producto">Baselines before the product</h3>
+        <p data-en="Every test is compared against my own historical data, recorded long before the product ever arrived at my door." data-es="Cada test se compara contra mis propios datos históricos, registrados mucho antes de que el producto llegara a mi puerta.">Every test is compared against my own historical data, recorded long before the product ever arrived at my door.</p>
+      </div>
+      <div class="rule-card reveal d2">
+        <div class="r-num">III.</div>
+        <h3 data-en="Raw data, published" data-es="Datos en bruto, publicados">Raw data, published</h3>
+        <p data-en="The nightly numbers go up unedited. If night 22 was terrible, night 22 says so — with its confounders labelled, not hidden." data-es="Las cifras de cada noche se publican sin editar. Si la noche 22 fue terrible, la noche 22 lo dice, con sus factores de confusión etiquetados, no ocultos.">The nightly numbers go up unedited. If night 22 was terrible, night 22 says so — with its confounders labelled, not hidden.</p>
+      </div>
+      <div class="rule-card reveal d3">
+        <div class="r-num">IV.</div>
+        <h3 data-en="The verdict follows the numbers" data-es="El veredicto sigue a los números">The verdict follows the numbers</h3>
+        <p data-en="I do not decide what I think and then go looking for data. The ledger closes first. Only then do I write." data-es="No decido lo que pienso y luego busco datos que lo apoyen. Primero se cierra el libro mayor. Solo entonces escribo.">I do not decide what I think and then go looking for data. The ledger closes first. Only then do I write.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR BRANDS ============ -->
+<section id="for-brands" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="kicker reveal" data-en="For brands" data-es="Para marcas">For brands</div>
+    <h2 class="reveal" data-en="How a product gets <em>into the ledger</em>" data-es="Cómo entra un producto <em>en el libro mayor</em>">How a product gets <em>into the ledger</em></h2>
+    <div class="brands-box reveal">
+      <div>
+        <p data-en="Send a review unit. It gets the same treatment as everything else here: <strong>thirty nights</strong>, the same protocol, the same wearable, and an <strong>honest verdict published on this page</strong> — favourable or not."
+           data-es="Enviad una unidad de review. Recibirá el mismo trato que todo lo demás aquí: <strong>treinta noches</strong>, el mismo protocolo, el mismo wearable y un <strong>veredicto honesto publicado en esta página</strong>, favorable o no.">Send a review unit. It gets the same treatment as everything else here: <strong>thirty nights</strong>, the same protocol, the same wearable, and an <strong>honest verdict published on this page</strong> — favourable or not.</p>
+        <p data-en="The unit is kept as the review sample; that is the entire arrangement. There are no fees, no sponsored scores, and no preview of the verdict before publication. In exchange, you get something advertising cannot buy: thirty nights of real data, published either way, that your future customers can actually trust."
+           data-es="La unidad se queda como muestra de review; ese es todo el acuerdo. No hay tarifas, ni notas patrocinadas, ni vista previa del veredicto antes de publicarlo. A cambio, obtenéis algo que la publicidad no puede comprar: treinta noches de datos reales, publicados salga lo que salga, en los que vuestros futuros clientes sí pueden confiar.">The unit is kept as the review sample; that is the entire arrangement. There are no fees, no sponsored scores, and no preview of the verdict before publication. In exchange, you get something advertising cannot buy: thirty nights of real data, published either way, that your future customers can actually trust.</p>
+        <a class="btn" href="mailto:asier@muse.ai" data-en="Propose a product · asier@muse.ai" data-es="Proponed un producto · asier@muse.ai">Propose a product · asier@muse.ai</a>
+      </div>
+      <ul class="brand-steps">
+        <li><span class="s-num">01</span><span data-en="You send a review unit" data-es="Enviáis una unidad de review">You send a review unit</span></li>
+        <li><span class="s-num">02</span><span data-en="It sleeps here for 30 nights" data-es="Duerme aquí durante 30 noches">It sleeps here for 30 nights</span></li>
+        <li><span class="s-num">03</span><span data-en="Every night is measured and logged" data-es="Cada noche se mide y se registra">Every night is measured and logged</span></li>
+        <li><span class="s-num">04</span><span data-en="The data and the verdict are published" data-es="Los datos y el veredicto se publican">The data and the verdict are published</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="f-brand">Pensionista<span>.</span></div>
+      <div class="f-note" data-en="Reviews measured in data, not marketing" data-es="Reviews medidas en datos, no en marketing">Reviews measured in data, not marketing</div>
+    </div>
+    <div class="f-note"><a href="mailto:asier@muse.ai">asier@muse.ai</a> · Miami · © 2026</div>
+  </div>
+</footer>
+
+<script>
+/* ================= language toggle ================= */
+var currentLang = 'en';
+var LOG = {
+  en: { night:'Night', phase:'Phase', hrv:'HRV', rhr:'Resting HR', deep:'Deep', rem:'REM', wake:'Wake events', total:'Total sleep', status:'Status',
+        phaseA:'A · Current setup', phaseB:'B · Orion', pending:'Pending' },
+  es: { night:'Noche', phase:'Fase', hrv:'HRV', rhr:'FC reposo', deep:'Profundo', rem:'REM', wake:'Despertares', total:'Sueño total', status:'Estado',
+        phaseA:'A · Config. actual', phaseB:'B · Orion', pending:'Pendiente' }
+};
+function buildLog(){
+  var t = LOG[currentLang];
+  var html = '<thead><tr><th>'+t.night+'</th><th>'+t.phase+'</th><th>'+t.hrv+'</th><th>'+t.rhr+'</th><th>'+t.deep+'</th><th>'+t.rem+'</th><th>'+t.wake+'</th><th>'+t.total+'</th><th>'+t.status+'</th></tr></thead><tbody>';
+  for (var i = 1; i <= 30; i++){
+    var phase = i <= 15 ? t.phaseA : t.phaseB;
+    html += '<tr><td class="night">'+String(i).padStart(2,'0')+'</td><td>'+phase+'</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="pill">'+t.pending+'</span></td></tr>';
+  }
+  html += '</tbody>';
+  document.getElementById('night-log').innerHTML = html;
+}
+function setLang(lang){
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    var v = el.getAttribute('data-' + lang);
+    if (v !== null) el.innerHTML = v;
+  });
+  buildLog();
+}
+buildLog();
+
+/* ================= scroll reveals ================= */
+var revealIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); }
+  });
+},{ threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+
+/* ================= animated counters ================= */
+function animateCount(el){
+  var target = parseInt(el.getAttribute('data-target'), 10);
+  var dur = 1300, start = null;
+  function step(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+var statsIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){
+      e.target.querySelectorAll('.count').forEach(animateCount);
+      statsIO.unobserve(e.target);
+    }
+  });
+},{ threshold: 0.35 });
+var sg = document.getElementById('stats-grid');
+if (sg) statsIO.observe(sg);
+
+/* ================= animated chart bars ================= */
+var chartIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){
+      e.target.querySelectorAll('.chart-seg').forEach(function(seg){
+        seg.style.left = seg.getAttribute('data-left') + '%';
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            seg.style.width = seg.getAttribute('data-width') + '%';
+          });
+        });
+      });
+      chartIO.unobserve(e.target);
+    }
+  });
+},{ threshold: 0.3 });
+var chart = document.getElementById('chart');
+if (chart) chartIO.observe(chart);
+</script>
+</body>
+</html>
